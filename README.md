@@ -1,7 +1,8 @@
 # 李尚禅 · 个人档案站
 
-单页长滚动个人站。**七个板块，13 张可点开放大的原件**（实验记录表、实习推荐信、急救证书、奖牌、导盲眼镜现场照）。
-零构建、零外部依赖：打开 `index.html` 就能看，丢到 GitHub Pages 就能上线。
+单页长滚动个人站。**八个板块，16 张可点开放大的原件**（实验记录表、实习推荐信、急救证书、奖牌、导盲眼镜现场照，以及三份 MAA AMC 12 证书）。
+零构建、零运行时依赖：打开 `index.html` 就能看，丢到 GitHub Pages 就能上线。
+站内还有一台现场运行的**活字粒子引擎**（Canvas 2D）、每张原件的 **SHA-256 校验**和 **Ctrl/⌘ K 档案检索**。
 
 ---
 
@@ -21,12 +22,13 @@ python -m http.server 8000
 
 ```
 lishangchan-site/
-├─ index.html          页面内容（所有文字都在这里，直接改）
+├─ index.html          页面内容（所有文字、数据指纹都在这里，直接改）
 ├─ styles.css          设计系统与样式（令牌在文件顶部 :root）
-├─ app.js              原件查看器 + 进场动效 + 滚动视差 + 背景音乐 + 导航高亮 + 深链
+├─ app.js              进场 + 视差 + 背景音乐 + 中英切换 + 查看器与指纹校验 + 导航 + 档案检索
+├─ type-engine.js      活字粒子引擎（独立、零依赖的 Canvas 2D 脚本）
 ├─ assets/
 │  ├─ plate/           版式用图（已按 3:4 / 3:2 / 1:1 裁好，页面里不再裁切）
-│  ├─ full/            查看器用的大图（长边 1600px）
+│  ├─ full/            查看器用的大图（长边 1600px；AMC 证书保留 2329×1800 原始字节）
 │  ├─ thumb/           首屏原件条用的小图
 │  ├─ audio/           背景音乐（从本人的视频里抽出来的音轨）
 │  ├─ brand/           头像
@@ -37,7 +39,7 @@ lishangchan-site/
 └─ README.md           本文件
 ```
 
-> **`_config.yml` 是干什么的**：站点发布时，只有 `index.html`、`styles.css`、`app.js`、`assets/` 会被发布。
+> **`_config.yml` 是干什么的**：站点发布时，只有 `index.html`、`styles.css`、`app.js`、`type-engine.js`、`assets/` 会被发布。
 > `PRODUCT.md` / `DESIGN.md` / `README.md` 留在仓库里（GitHub 上照样能看），但**不会被发布成网页**——
 > 否则任何人都能直接访问 `https://lsc-91-69.github.io/DESIGN.md` 读到设计笔记和待确认清单。
 > 要改发布范围，编辑 `_config.yml` 的 `exclude` 列表。
@@ -51,15 +53,16 @@ lishangchan-site/
   ```html
   <figure class="plate js-exhibit" data-exhibit="my-id" data-reveal
           data-full="assets/full/my-id.jpg"
+          data-sha256="用下面的命令算出来的 64 位小写十六进制"
           data-caption="查看器里的说明文字"
-          data-meta="图 14 · 出处 · 日期">
+          data-meta="图 17 · 出处 · 日期">
     <button class="plate-btn" type="button">
       <span class="mat"><span class="media">
-        <img src="assets/plate/my-id.jpg" alt="图片说明" width="900" height="1200" loading="lazy">
+        <img src="assets/plate/my-id.jpg" alt="图片说明" data-en-alt="English alt" width="900" height="1200" loading="lazy">
       </span></span>
     </button>
     <figcaption>
-      <span class="fig-no">图 14</span>
+      <span class="fig-no">图 17</span>
       <span>列表里的短标题<span class="cap-meta">一行元数据</span></span>
     </figcaption>
   </figure>
@@ -67,6 +70,16 @@ lishangchan-site/
 
   查看器的翻页顺序 = 这些 `<figure>` 在页面里出现的先后顺序。`data-exhibit` 是深链用的 id：
   `index.html#exhibit-my-id` 可以直接打开某一张原件。
+
+  **新原件必须带正确的 `data-sha256`**（针对 `assets/full/` 里的那个文件计算）：
+
+  ```powershell
+  (Get-FileHash .\assets\full\my-id.jpg -Algorithm SHA256).Hash.ToLower()
+  ```
+
+  不填或填错，查看器里的「校验原件」会显示「指纹不符」——那说明字节和记录的指纹真的对不上，
+  并不是按钮坏了。替换任何旧原件图片后，也要重算并更新它的 `data-sha256` 和页面里的图号。
+  目前的图号：01 站主头像、02 推荐信、03–05 实验记录、06–11 导盲眼镜、12 ASDAN、13–15 AMC 12、16 急救证书。
 
 ## 上线到 GitHub Pages
 
@@ -103,6 +116,44 @@ lishangchan-site/
 里的 `html[lang="en"] .name` 两条规则实现，不是换文字）。
 
 > 写英文属性时的两个坑：属性里的 `&` 要写成 `&amp;`；要在属性里嵌 HTML，双引号写成 `&quot;`。
+
+## 技术实例：活字粒子引擎
+
+页面「活字引擎」板块里的画布由 `type-engine.js` 实时计算，不是视频也不是图片：
+
+1. 输入的 1–8 个字符先用系统宋体粗体画进离屏画布；
+2. 按 2px 网格读像素 alpha 得到目标点，候选点超量时等距抽稀（桌面最多 4,200、手机 2,400）；
+3. 每个目标点是一个墨粒，用一阶弹簧–阻尼回到自己的笔画位置（`SPRING = 0.042`、`DAMPING = 0.865`）；
+4. 指针在画布上时叠加力场：斥力（推开）、引力（吸拢并带一点切向旋度）；湍流模式再叠加时变流场；
+5. 运动中的粒子叠印成实验绿，静止时是墨色；`Burst` 给径向初速度，`Reset` 归位并把力场重置为斥力。
+
+- 调参在 `type-engine.js` 顶部附近：`SPRING`、`DAMPING`、`POINTER_R`、`sampleGlyph()` 的 0.84 / 0.56 系数、`maxP` 上限（2400 / 4200）。
+- **默认输入随语言**：没动过输入框时，切到英文显示 `Danny Li`，切回中文显示 `李尚禅`；只要在输入框里打过字，就不自动替换。
+- 画布离开视口或标签页切到后台时，rAF 循环会停掉（不空转）；`prefers-reduced-motion: reduce` 下只画静态字形，力场与爆破按钮禁用，提示会说明原因。
+- 引擎不引用任何库或网络资源；`file://` 下也能运行。
+
+## 原件指纹（SHA-256 校验）
+
+每张原件 `<figure>` 上的 `data-sha256` 是对 `assets/full/` 里**原始字节**计算的 SHA-256；
+打开查看器后，顶部显示指纹前 12 位（悬停可看全文），点「校验原件」时：
+
+1. `fetch(src, { cache: 'no-store' })` 重新取回原始字节；
+2. `crypto.subtle.digest('SHA-256', buffer)` 重算；
+3. 与页面记录的 `data-sha256` 逐字符比较：一致显示绿色「字节一致」，不一致标红「指纹不符」，失败提示「需在线校验」。
+
+> **校验需要 HTTP(S)**（GitHub Pages 或本地 http 服务器都行）。直接双击 `file://` 打开时，
+> 浏览器不允许页面 `fetch` 本地文件，按钮会提示「需在线校验」——这是浏览器的同源限制，不是指纹或脚本坏了。
+> 指纹只证明「当前下载到的字节 = 写进页面的那条指纹」，它不证明原件来源；来源见各图注与 `PRODUCT.md`。
+
+## 档案检索（Ctrl/⌘ K 或 /）
+
+导航右侧的放大镜按钮（手机上是单独的放大镜图标）打开检索面板。索引**不另存文件**，打开时从页面现场生成：
+8 个板块（来自导航链接）+ 16 张原件（来自 `figcaption` / 图注 / 出处）+ 3 个操作（切换语言、播放/暂停背景音乐、回到顶部）。
+
+- 输入框里中英文关键词同时可搜；多词用空格分隔，全部命中才算匹配；没有匹配时给出可试的词。
+- `↑` / `↓` 选，`Enter` 打开当前项，`Esc` 或点遮罩关闭，`Tab` 在输入框与关闭按钮之间循环；关闭后焦点回到打开前的位置。
+- 打开原件直接用查看器显示对应图；打开板块会滚动到那里并把焦点放到该板块标题（供读屏继续阅读）；操作项直接执行。
+- 加新的原件或导航链接后，检索自动包含它；新操作在 `app.js` 的 `buildPaletteIndex()` 里加一条即可。
 
 ## 背景音乐
 
@@ -149,3 +200,5 @@ var TRACKS = [
 2. **没有深色模式**。这个世界的本体是纸；反色版本会让「原件」读起来像截图。
 3. **图片是手机拍的**（部分带 HUAWEI P60 水印），没有做后期。
 4. 首屏原件条里的四张图与正文中的展品是同一批（同一编号），不是重复内容。
+5. **原件指纹校验在 `file://` 下只能给出「需在线校验」**（浏览器禁止读取本地字节）；粒子引擎、动效、音乐、检索不受此限。
+6. **粒子引擎是 Canvas 2D**（不是 WebGL），没有第三方库；建议在现代浏览器看。旧浏览器不支持 `crypto.subtle` 时校验同样会提示需在线/不可用。

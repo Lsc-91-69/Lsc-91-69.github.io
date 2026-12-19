@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>李尚禅 · 记录与原件</title>
-<meta name="description" content="李尚禅（Danny Li），16 岁，高二在读。上海观合医药分子诊断实习（PCR）、助残 AI 智能导盲眼镜项目、ASDAN 商赛三银一金、开源 DSH 插件。每一条都能点开看到原件。">
+<meta name="description" content="李尚禅（Danny Li），16 岁，高二在读。上海观合医药分子诊断实习（PCR）；2026 年 MAA AMC 12 获 Third Place、前 10%，并晋级 2027 AIME；助残 AI 智能导盲眼镜、ASDAN 商赛三银一金、开源 DSH 插件与站内实时粒子引擎。每一条都能点开看到原件。">
 <meta name="author" content="李尚禅">
 <meta name="theme-color" content="#F3F0E8">
 <meta property="og:title" content="李尚禅 · 记录与原件">
-<meta property="og:description" content="在中心实验室跑过 PCR，给视障者做了一副会说话的眼镜，也在给 AI 写「少忘事」的插件。每一条都能点开看到原件。">
+<meta property="og:description" content="在中心实验室跑过 PCR，给视障者做了一副会说话的眼镜，2026 年 AMC 12 拿到 Third Place 并晋级 AIME，也在给 AI 写「少忘事」的插件。每一条都能点开看到原件。">
 <meta property="og:type" content="profile">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F0E8'/%3E%3Ctext x='32' y='46' font-size='42' font-family='serif' text-anchor='middle' fill='%23171A1C'%3E%E6%9D%8E%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -43,6 +43,9 @@ document.documentElement.classList.add('js');
     <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9.5 5.5L16 12l-6.5 6.5"/>
     </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.6" cy="10.6" r="6.1"/><path d="M15.2 15.2l5 5"/>
+    </symbol>
     <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/>
     </symbol>
@@ -65,13 +68,19 @@ document.documentElement.classList.add('js');
       <a href="#research" data-en="Research">科研与实习</a>
       <a href="#glasses" data-en="Glasses">导盲眼镜</a>
       <a href="#opensource" data-en="Open source">开源</a>
+      <a href="#type" data-en="Type lab">活字引擎</a>
       <a href="#honors" data-en="Honors">荣誉</a>
       <a href="#certs" data-en="Certificates">证书与技能</a>
       <a href="#contact" data-en="Contact">联系</a>
     </nav>
-    <div class="lang" role="group" aria-label="语言切换 / Language">
-      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="true">中</button>
-      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="nav-tools">
+      <button class="palette-open" type="button" id="palette-open" data-palette-open aria-haspopup="dialog" aria-controls="palette" aria-label="检索档案" data-en-aria="Search the archive">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="palette-key" aria-hidden="true">Ctrl K</span>
+      </button>
+      <div class="lang" role="group" aria-label="语言切换 / Language">
+        <button class="lang-btn" type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -87,12 +96,12 @@ document.documentElement.classList.add('js');
         <span data-en="Age 16">16 岁</span><span class="sep">/</span>
         <span class="mono">lishangchan@qq.com</span><span class="sep">/</span>
         <span class="mono">github.com/Lsc-91-69</span><span class="sep">/</span>
-        <span class="mono" data-en="Updated 2026-10-10">更新 2026-10-10</span>
+        <span class="mono" data-en="Updated 2026-12-19">更新 2026-12-19</span>
       </div>
 
       <div class="name-block">
         <h1 class="name"><span class="name-zh">李尚禅</span><span class="latin">Danny Li</span></h1>
-        <p class="lede" data-en="I have run PCR in a central laboratory, built a pair of talking glasses for visually impaired people, and I write plugins that help AI forget less.">在中心实验室跑过 PCR，给视障者做了一副会说话的眼镜，也在给 AI 写「少忘事」的插件。</p>
+        <p class="lede" data-en="I have run PCR in a central laboratory, built a pair of talking glasses for visually impaired people, earned Third Place and an AIME qualification at AMC 12, and write plugins that help AI forget less.">在中心实验室跑过 PCR，给视障者做了一副会说话的<span class="nowrap">眼镜</span>，2026 年 AMC 12 拿到 Third Place 并晋级 AIME，也在给 AI 写「少忘事」的插件。</p>
         <p class="note" data-en="Everything below can be opened and checked against the original document.">下面每一条，都能点开看到原件。</p>
       </div>
 
@@ -151,7 +160,8 @@ document.documentElement.classList.add('js');
                   data-caption="站主头像。这个站目前只做展示，之后会换回本人照片。"
                   data-en-caption="The site avatar. This site is a showcase for now; a real photograph will go back here later."
                   data-meta="图 01 · 站主头像 · 2026"
-                  data-en-meta="Fig. 01 · Site avatar · 2026">
+                  data-en-meta="Fig. 01 · Site avatar · 2026"
+                  data-sha256="775e6e77b555c11e621663d2f3f4f9e68cf58c5555374793bac52f74bd802658">
             <button class="plate-btn" type="button">
               <span class="mat"><span class="media"><img src="assets/plate/portrait.jpg" alt="站主头像：黄色卡通角色" data-en-alt="Site avatar: a yellow cartoon character" width="900" height="900" loading="lazy"></span></span>
             </button>
@@ -247,7 +257,8 @@ document.documentElement.classList.add('js');
                   data-caption="观合医药实习推荐信（Certificate of Internship），中英文两面，盖观合医药公章。实习期 2024 年 7 月 28 日至 8 月 9 日。"
                   data-en-caption="Internship recommendation letter (Certificate of Internship), in Chinese and English, carrying the company seal. The internship ran from 28 July to 9 August 2024."
                   data-meta="图 02 · 推荐信原件 · 2024-08 · 观合医药"
-                  data-en-meta="Fig. 02 · Recommendation letter · 2024-08 · Teddy Clinical Research Laboratory">
+                  data-en-meta="Fig. 02 · Recommendation letter · 2024-08 · Teddy Clinical Research Laboratory"
+                  data-sha256="44e9e5132d936b26d247f07250625f39d56a8073aae8ea8acc34c2f9b1607eab">
             <button class="plate-btn" type="button">
               <span class="mat"><span class="media"><img src="assets/plate/letter.jpg" alt="观合医药实习推荐信原件，中文与英文两面" data-en-alt="Internship recommendation letter, both the Chinese and English sides" width="900" height="1200" loading="lazy"></span></span>
             </button>
@@ -262,7 +273,8 @@ document.documentElement.classList.add('js');
                   data-caption="基础 PCR 实验记录表：实验目的是对 NTCP 基因做一次基础 PCR；试剂、仪器、引物、布板、跑胶逐项登记；操作人签名 2024-07-31。"
                   data-en-caption="Basic PCR bench record: the stated purpose is a basic PCR on the NTCP gene; reagents, instruments, primers, plate layout and the gel run are all logged item by item; signed by the operator on 2024-07-31."
                   data-meta="图 03 · 实验记录原件 · 2024-07-31 · 观合医药"
-                  data-en-meta="Fig. 03 · Bench record · 2024-07-31 · Teddy Clinical Research Laboratory">
+                  data-en-meta="Fig. 03 · Bench record · 2024-07-31 · Teddy Clinical Research Laboratory"
+                  data-sha256="95e214de690f3842839c9b1decc21b2199358d2d8878245fe04408d39c8de271">
             <button class="plate-btn" type="button">
               <span class="mat"><span class="media"><img src="assets/plate/pcr-record.jpg" alt="基础 PCR 实验记录表原件，有手写布板与签名" data-en-alt="Basic PCR bench record sheet with a handwritten plate layout and signature" width="900" height="1200" loading="lazy"></span></span>
             </button>
@@ -277,7 +289,8 @@ document.documentElement.classList.add('js');
                   data-caption="检测实验记录表（一）：样本信息与检测数据区，手写登记。"
                   data-en-caption="Test record sheet (1): sample information and the data area, filled in by hand."
                   data-meta="图 04 · 实验记录原件 · 2024-07 · 观合医药"
-                  data-en-meta="Fig. 04 · Bench record · 2024-07 · Teddy Clinical Research Laboratory">
+                  data-en-meta="Fig. 04 · Bench record · 2024-07 · Teddy Clinical Research Laboratory"
+                  data-sha256="5887a71eb0e16de58631d6ae85fe6a052dbefa6d9678e7eca861b46d95cdc980">
             <button class="plate-btn" type="button">
               <span class="mat"><span class="media"><img src="assets/plate/lab-record-a.jpg" alt="检测实验记录表原件，含样本信息与数据区" data-en-alt="Test record sheet with sample information and data area" width="900" height="1200" loading="lazy"></span></span>
             </button>
@@ -292,7 +305,8 @@ document.documentElement.classList.add('js');
                   data-caption="检测实验记录表（二）：含标准曲线、布板信息与操作人、复核人签名。"
                   data-en-caption="Test record sheet (2): standard curve, plate layout, and the signatures of the operator and the reviewer."
                   data-meta="图 05 · 实验记录原件 · 2024-07 · 观合医药"
-                  data-en-meta="Fig. 05 · Bench record · 2024-07 · Teddy Clinical Research Laboratory">
+                  data-en-meta="Fig. 05 · Bench record · 2024-07 · Teddy Clinical Research Laboratory"
+                  data-sha256="3dbf6c924f77dabd6f8f860046f591560b2b0d6b89c288bb31beb42b1e3c7ed7">
             <button class="plate-btn" type="button">
               <span class="mat"><span class="media"><img src="assets/plate/lab-record-b.jpg" alt="检测实验记录表原件，含标准曲线与签名" data-en-alt="Test record sheet with a standard curve and signatures" width="900" height="1200" loading="lazy"></span></span>
             </button>
@@ -337,7 +351,8 @@ document.documentElement.classList.add('js');
                     data-caption="需求洞察：成员佩戴滤光眼镜、执盲杖模拟视障出行，随后与视障者及家属做半结构化访谈。"
                     data-en-caption="Needs research: a team member wearing tinted goggles and holding a white cane simulates visually impaired travel, followed by semi-structured interviews with visually impaired people and their families."
                     data-meta="图 06 · 出处：《AI 智能导盲眼镜研发与实践报告》图 1 · 摄影：实践团队"
-                    data-en-meta="Fig. 06 · From the project report, Fig. 1 · Photo: the project team">
+                    data-en-meta="Fig. 06 · From the project report, Fig. 1 · Photo: the project team"
+                  data-sha256="c7939789ba32c9cc540728ca76860cd61aa9a8effd013bfbbf32c20886e59000">
               <button class="plate-btn" type="button">
                 <span class="mat"><span class="media"><img src="assets/plate/glasses-1.jpg" alt="成员蒙目持盲杖在会议室内模拟视障出行，旁坐团队记录" data-en-alt="A team member wearing goggles and holding a white cane walks a meeting room while the team takes notes" width="1000" height="667" loading="lazy"></span></span>
               </button>
@@ -352,7 +367,8 @@ document.documentElement.classList.add('js');
                     data-caption="项目规划：依据需求矩阵做工作分解结构，拆成需求调研、结构设计、硬件集成、算法部署、整机联调五块，并做可行性论证。"
                     data-en-caption="Planning: a work breakdown structure built from the needs matrix — requirements research, structural design, hardware integration, algorithm deployment and system commissioning — plus a feasibility study."
                     data-meta="图 07 · 出处：《AI 智能导盲眼镜研发与实践报告》图 2 · 摄影：实践团队"
-                    data-en-meta="Fig. 07 · From the project report, Fig. 2 · Photo: the project team">
+                    data-en-meta="Fig. 07 · From the project report, Fig. 2 · Photo: the project team"
+                  data-sha256="72a582081f926c8ee135b136e0dad426a454996aa4ee498261461c6d90ed457d">
               <button class="plate-btn" type="button">
                 <span class="mat"><span class="media"><img src="assets/plate/glasses-2.jpg" alt="两名成员在笔记本电脑前讨论三维模型" data-en-alt="Two team members discussing a 3D model on a laptop" width="900" height="1200" loading="lazy"></span></span>
               </button>
@@ -376,7 +392,8 @@ document.documentElement.classList.add('js');
                     data-caption="三维制图：镜架与挂载组件的参数化建模，屏幕上为镜架装配体与零件清单。"
                     data-en-caption="3D modelling: parametric CAD of the frame and mounting components; the screen shows the frame assembly and its parts list."
                     data-meta="图 08 · 出处：《AI 智能导盲眼镜研发与实践报告》图 3 · 摄影：实践团队"
-                    data-en-meta="Fig. 08 · From the project report, Fig. 3 · Photo: the project team">
+                    data-en-meta="Fig. 08 · From the project report, Fig. 3 · Photo: the project team"
+                  data-sha256="2353f13a1c2fbc55c2dcae02a27a0f3e2d6ae992533a24f1e58250d45c121819">
               <button class="plate-btn" type="button">
                 <span class="mat"><span class="media"><img src="assets/plate/glasses-3.jpg" alt="笔记本电脑屏幕上的眼镜镜架三维装配模型" data-en-alt="A 3D assembly model of the glasses frame on a laptop screen" width="900" height="1200" loading="lazy"></span></span>
               </button>
@@ -391,7 +408,8 @@ document.documentElement.classList.add('js');
                     data-caption="电子焊接：在防静电措施下手工焊接控制板，将传感模组、微型摄像头、振动马达与锂电池逐点焊装。"
                     data-en-caption="Electronics: hand-soldering the control board under anti-static discipline, attaching the sensor modules, miniature camera, vibration motor and lithium battery point by point."
                     data-meta="图 09 · 出处：《AI 智能导盲眼镜研发与实践报告》图 4 · 摄影：实践团队"
-                    data-en-meta="Fig. 09 · From the project report, Fig. 4 · Photo: the project team">
+                    data-en-meta="Fig. 09 · From the project report, Fig. 4 · Photo: the project team"
+                  data-sha256="656654c16a8b14eb5cfb19512baef27a7d37a650e45abda6886334734ecda34a">
               <button class="plate-btn" type="button">
                 <span class="mat"><span class="media"><img src="assets/plate/glasses-4.jpg" alt="在焊台前戴着手套焊接电路板" data-en-alt="Soldering a circuit board at the bench while wearing gloves" width="900" height="1200" loading="lazy"></span></span>
               </button>
@@ -415,7 +433,8 @@ document.documentElement.classList.add('js');
                     data-caption="整机组装：电路模块与 3D 打印结构件联调，逐项验证远近测距、障碍响应与振动反馈。"
                     data-en-caption="Assembly: circuit modules and 3D-printed housings commissioned together, verifying distance ranging, obstacle response and haptic feedback item by item."
                     data-meta="图 10 · 出处：《AI 智能导盲眼镜研发与实践报告》图 5 · 摄影：实践团队"
-                    data-en-meta="Fig. 10 · From the project report, Fig. 5 · Photo: the project team">
+                    data-en-meta="Fig. 10 · From the project report, Fig. 5 · Photo: the project team"
+                  data-sha256="c6f286f3963192516560eb23ceaa552b806125c62b66a4c96885fb9823d434df">
               <button class="plate-btn" type="button">
                 <span class="mat"><span class="media"><img src="assets/plate/glasses-5.jpg" alt="在桌前检查电路模块与样机零件" data-en-alt="Checking circuit modules and prototype parts at a desk" width="900" height="1200" loading="lazy"></span></span>
               </button>
@@ -430,7 +449,8 @@ document.documentElement.classList.add('js');
                     data-caption="成果演示：原型机路演与体验反馈。视障体验者给出的评价是「有帮助、可发展」。"
                     data-en-caption="Demo: the prototype roadshow and user feedback. The visually impaired testers' verdict was 'helpful, and worth developing'."
                     data-meta="图 11 · 出处：《AI 智能导盲眼镜研发与实践报告》图 6 · 摄影：实践团队"
-                    data-en-meta="Fig. 11 · From the project report, Fig. 6 · Photo: the project team">
+                    data-en-meta="Fig. 11 · From the project report, Fig. 6 · Photo: the project team"
+                  data-sha256="453cd65fce9640dd50b3e1df59518948ba43ecb3a55890a77041d723278cc797">
               <button class="plate-btn" type="button">
                 <span class="mat"><span class="media"><img src="assets/plate/glasses-6.jpg" alt="为体验者佩戴并调整原型眼镜，屏幕上显示三维模型" data-en-alt="Fitting and adjusting the prototype glasses on a test wearer, with a 3D model on screen" width="900" height="1200" loading="lazy"></span></span>
               </button>
@@ -549,40 +569,220 @@ document.documentElement.classList.add('js');
     </div>
   </section>
 
+  <!-- ==================== 技术实例：活字粒子引擎 ==================== -->
+  <section class="section" id="type">
+    <div class="wrap section-grid">
+      <div class="rail">
+        <h2 data-en="Glyph Particle Engine">活字粒子引擎</h2>
+        <dl class="rail-meta">
+          <div><dt data-en="Kind">类型</dt><dd data-en="Interactive · Canvas 2D">交互式 · Canvas 2D</dd></div>
+          <div><dt data-en="Glyph">字形</dt><dd data-en="System serif · sampled live">系统宋体 · 现场采样</dd></div>
+          <div><dt data-en="Scale">规模</dt><dd data-en="Up to 4,200 particles">最多 4,200 粒子</dd></div>
+          <div><dt data-en="Dependencies">依赖</dt><dd data-en="0 · one vanilla script">0 · 单文件原生脚本</dd></div>
+        </dl>
+      </div>
+
+      <div class="main">
+        <div class="measure">
+          <p class="lede" data-en="A name printed on paper holds still. Set live from four thousand particles, it moves.">名字印在纸上是静止的；用四千个粒子现场排出来，它是活的。</p>
+          <p data-en="This section is not an illustration. Type 1–8 characters: the glyph is first drawn to an offscreen canvas and read pixel by pixel into target points; each particle then returns to its own stroke through a spring and damper. Move the pointer to change the force field — push apart, draw in, or fold the whole glyph into turbulence. It is vanilla JavaScript and Canvas 2D only: no WebGL, no third-party library, one small script, offline-capable.">这一节不是插图。输入 1–8 个字符：字形先画进离屏画布、逐像素读成目标点，每个粒子再由弹簧和阻尼拉回自己的笔画位置。移动指针改变力场——推开、吸拢，或让整幅字卷进湍流。全部是原生 JavaScript 和 Canvas 2D：没有 WebGL，没有第三方库，一份小脚本，离线也能跑。</p>
+        </div>
+
+        <div class="typebench" id="typebench">
+          <div class="typebar">
+            <span class="typebar-name"><span class="type-dot" aria-hidden="true"></span><span data-en="Glyph Particle Engine">活字粒子引擎</span></span>
+            <span class="typebar-stats" aria-hidden="true">
+              <span><b id="type-count">0</b> <span data-en="particles">粒子</span></span>
+              <span><b id="type-fps">--</b> FPS</span>
+            </span>
+          </div>
+          <div class="type-stage">
+            <canvas id="type-canvas" role="img" aria-label="活字粒子引擎：字形尚未生成">活字粒子引擎需要浏览器支持 Canvas。</canvas>
+          </div>
+          <div class="type-controls">
+            <form class="type-field" id="type-form" autocomplete="off">
+              <label for="type-input" data-en="Glyphs">字形</label>
+              <input id="type-input" name="glyphs" type="text" value="李尚禅" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="type-hint">
+            </form>
+            <fieldset class="type-modes">
+              <legend data-en="Force field">力场</legend>
+              <div class="type-seg" role="group" aria-label="力场模式" data-en-aria="Force field mode">
+                <button class="type-mode" type="button" data-mode="repel" aria-pressed="true" data-en="Repel">斥力</button>
+                <button class="type-mode" type="button" data-mode="attract" aria-pressed="false" data-en="Attract">引力</button>
+                <button class="type-mode" type="button" data-mode="turbulence" aria-pressed="false" data-en="Turbulence">湍流</button>
+              </div>
+            </fieldset>
+            <div class="type-actions">
+              <button class="type-act" type="button" id="type-burst" data-en="Burst">爆破</button>
+              <button class="type-act is-quiet" type="button" id="type-home" data-en="Reset">归位</button>
+            </div>
+          </div>
+          <p class="type-hint" id="type-hint">把指针移到字上——粒子会被推开。</p>
+          <p class="visually-hidden" id="type-status" aria-live="polite"></p>
+        </div>
+
+        <div class="tech-notes" id="tech-notes">
+          <h3 data-en="Engineering notes">技术底稿</h3>
+          <dl class="skills tech-list">
+            <div class="skill">
+              <dt data-en="Glyph sampling">字形采样</dt>
+              <dd data-en="Text is drawn to an offscreen canvas; pixels are read on a 2 px grid and their alpha becomes target points — up to 4,200 on desktop and 2,400 on phones. When candidates exceed the cap they are thinned at even intervals.">文字先画进离屏画布，按 2px 网格读像素 alpha 得到目标点；桌面最多 4,200 个、手机 2,400 个，候选点超量时等距抽稀。</dd>
+            </div>
+            <div class="skill">
+              <dt data-en="Force field">弹簧与力场</dt>
+              <dd data-en="Each particle is a spring–damper (k = 0.042, damping 0.865). Inside a 118 px pointer radius a repel or attract force is added; turbulence layers a time-varying flow on top. Per-frame velocity is capped at 28 px and the loop stops when the canvas leaves the viewport or the tab is hidden.">每个粒子是弹簧–阻尼系统（k = 0.042，阻尼 0.865）；指针 118px 半径内叠加斥力或引力，湍流模式再叠加时变流场。每帧位移上限 28px；画布离开视口或标签页切到后台，循环立刻停掉。</dd>
+            </div>
+            <div class="skill">
+              <dt data-en="Original fingerprints">原件指纹</dt>
+              <dd data-en="All 16 originals carry a SHA-256 on their figure (data-sha256). Click Verify original in the viewer: the browser re-fetches the bytes, recomputes the digest with Web Crypto and compares it character by character; a mismatch is shown in red. Browsers block reading local bytes under file://, so verification needs HTTP(S).">16 份原件各自带一条 SHA-256，写在 figure 的 data-sha256 上。在查看器里点「校验原件」，浏览器重新取回字节，用 Web Crypto 重算并逐字符比对；对不上会标红。file:// 下浏览器禁止读取本地字节，校验需通过 HTTP(S) 访问。</dd>
+            </div>
+            <div class="skill">
+              <dt data-en="Zero runtime dependencies">零依赖</dt>
+              <dd data-en="Zero dependencies, zero external requests. Fonts are self-hosted; reveal, parallax, music, bilingual switch, viewer, particle engine and archive search all live in two vanilla scripts, app.js and type-engine.js. No framework, no build step.">0 个依赖、0 个外部请求。字体自托管；进场、视差、音乐、中英切换、查看器、粒子引擎与档案检索都在 app.js 和 type-engine.js 两个原生脚本里。没有框架，没有构建步骤。</dd>
+            </div>
+            <div class="skill">
+              <dt data-en="Keyboard &amp; reduced motion">键盘与减弱动态</dt>
+              <dd data-en="Press Ctrl/⌘ K or / to search the archive; the query matches Chinese and English at once. Viewer, search panel and every control are keyboard-operable. Under prefers-reduced-motion the particles render static, and reveal, parallax and hover lift switch off.">按 Ctrl/⌘ K 或 / 打开档案检索，同一个关键词同时匹配中英文；查看器、检索面板与所有控件都能用键盘操作。系统开启 prefers-reduced-motion 时，粒子只画静态字形，进场、视差与悬停上浮全部停用。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 荣誉 ==================== -->
   <section class="section" id="honors">
     <div class="wrap section-grid">
       <div class="rail">
         <h2 data-en="Honors">荣誉</h2>
         <dl class="rail-meta">
-          <div><dt data-en="Competition">赛事</dt><dd data-en="ASDAN Business Simulation (ASEEDER)">ASDAN 模拟商业挑战（阿思丹）</dd></div>
-          <div><dt data-en="Season">赛季</dt><dd>2024–25 · Company 11</dd></div>
-          <div><dt data-en="Advanced to">晋级</dt><dd data-en="Asia Business Simulation">亚洲赛 Asia Business Simulation</dd></div>
+          <div><dt data-en="Business">商业</dt><dd data-en="ASDAN Business Simulation · 2024–25 · Company 11">ASDAN 模拟商业挑战 · 2024–25 · Company 11</dd></div>
+          <div><dt data-en="Mathematics">数学</dt><dd data-en="MAA AMC 12 · 2026 · Third Place / Top 10%">MAA AMC 12 · 2026 · Third Place / 前 10%</dd></div>
+          <div><dt data-en="Advanced to">晋级</dt><dd data-en="AIME 2027 · Asia Business Simulation">AIME 2027 · 亚洲赛</dd></div>
         </dl>
       </div>
 
       <div class="main">
-        <div class="split">
+        <div class="award">
+          <div class="split">
+            <div class="measure">
+              <p class="lede" data-en="Three silvers, one gold. Competing as Company 11, and through to the Asia round.">三枚银牌，一枚金牌。以 Company 11 的身份进入亚洲赛。</p>
+              <p data-en="ASDAN Business Simulation is a business game: participants form companies, make pricing, capacity, marketing and cash-flow decisions over a limited number of rounds, and are ranked on how the business performs. In the 2024–25 season I competed as part of Company 11 for Maple Leaf International School Chongqing, took three silvers and one gold, and advanced to the Asia round.">ASDAN（阿思丹）模拟商业挑战是一场商业模拟：参赛者组成公司，在有限轮次里做定价、产能、市场与现金流的决策，最后按经营结果排名。2024–25 赛季，我作为重庆枫叶国际学校 Company 11 的成员参赛，拿到三枚银牌和一枚金牌，并晋级亚洲赛。</p>
+              <p data-en="It was the same kind of training as those two weeks in the laboratory: making a call with incomplete information, and then owning the call.">这一段和实验室那两周是同一种训练：在信息不全的时候做判断，然后为判断负责。</p>
+            </div>
+
+            <figure class="plate js-exhibit" data-exhibit="medals" data-reveal
+                    data-full="assets/full/medals.jpg"
+                    data-caption="ASDAN 模拟商业挑战的奖牌与参赛胸牌。胸牌上写着：2024–25 Asia Business Simulation，COMPANY 11，SHANGCHAN LI，Maple Leaf International School - Chongqing。"
+                    data-en-caption="Medals and participant badge from ASDAN Business Simulation. The badge reads: 2024–25 Asia Business Simulation, COMPANY 11, SHANGCHAN LI, Maple Leaf International School - Chongqing."
+                    data-meta="图 12 · 奖牌与胸牌原件 · 2024–25 赛季"
+                    data-en-meta="Fig. 12 · Medals and badge · 2024–25 season"
+                  data-sha256="9ffcf1c3588ca48374e3a694fa46bef35597a3630444e47df9d2086887569b61">
+              <button class="plate-btn" type="button">
+                <span class="mat"><span class="media"><img src="assets/plate/medals.jpg" alt="ASDAN 奖牌（金牌与银牌）与参赛胸牌" data-en-alt="ASDAN medals (gold and silver) with the participant badge" width="900" height="1125" loading="lazy"></span></span>
+              </button>
+              <figcaption>
+                <span class="fig-no is-seal" data-en="Fig. 12">图 12</span>
+                <span data-en="ASDAN medals and badge<span class=&quot;cap-meta&quot;>2024–25 · Company 11 · Asia round</span>">ASDAN 奖牌与胸牌<span class="cap-meta">2024–25 · Company 11 · 亚洲赛</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="award" id="amc">
           <div class="measure">
-            <p class="lede" data-en="Three silvers, one gold. Competing as Company 11, and through to the Asia round.">三枚银牌，一枚金牌。以 Company 11 的身份进入亚洲赛。</p>
-            <p data-en="ASDAN Business Simulation is a business game: participants form companies, make pricing, capacity, marketing and cash-flow decisions over a limited number of rounds, and are ranked on how the business performs. In the 2024–25 season I competed as part of Company 11 for Maple Leaf International School Chongqing, took three silvers and one gold, and advanced to the Asia round.">ASDAN（阿思丹）模拟商业挑战是一场商业模拟：参赛者组成公司，在有限轮次里做定价、产能、市场与现金流的决策，最后按经营结果排名。2024–25 赛季，我作为重庆枫叶国际学校 Company 11 的成员参赛，拿到三枚银牌和一枚金牌，并晋级亚洲赛。</p>
-            <p data-en="It was the same kind of training as those two weeks in the laboratory: making a call with incomplete information, and then owning the call.">这一段和实验室那两周是同一种训练：在信息不全的时候做判断，然后为判断负责。</p>
+            <h3 class="award-title" data-en="Mathematics · MAA AMC 12 (2026)">数学竞赛 · MAA AMC 12（2026）</h3>
+            <p class="award-lede" data-en="Three MAA certificates from the 2026 AMC 12 (B): a Third Place award, a top-10% certificate, and a Certificate of Excellence that qualifies for the 2027 AIME.">2026 年 AMC 12（B 卷），三份 MAA 证书：Third Place、前 10%，以及晋级 2027 AIME 的 Certificate of Excellence。</p>
+            <p data-en="The Mathematical Association of America's AMC 12 is open to students in grade 12 and below. All three certificates are awarded to SHANGCHAN LI, Maple Leaf International School-Chongqing; each certificate ID and QR code is printed on its face and can be opened full-size to check.">美国数学协会（MAA）的 AMC 12 面向 12 年级及以下学生。三份证书的抬头都是 SHANGCHAN LI、Maple Leaf International School-Chongqing；证书编号和二维码印在正面，可点开放大逐项核对。</p>
           </div>
 
-          <figure class="plate js-exhibit" data-exhibit="medals" data-reveal
-                  data-full="assets/full/medals.jpg"
-                  data-caption="ASDAN 模拟商业挑战的奖牌与参赛胸牌。胸牌上写着：2024–25 Asia Business Simulation，COMPANY 11，SHANGCHAN LI，Maple Leaf International School - Chongqing。"
-                  data-en-caption="Medals and participant badge from ASDAN Business Simulation. The badge reads: 2024–25 Asia Business Simulation, COMPANY 11, SHANGCHAN LI, Maple Leaf International School - Chongqing."
-                  data-meta="图 12 · 奖牌与胸牌原件 · 2024–25 赛季"
-                  data-en-meta="Fig. 12 · Medals and badge · 2024–25 season">
-            <button class="plate-btn" type="button">
-              <span class="mat"><span class="media"><img src="assets/plate/medals.jpg" alt="ASDAN 奖牌（金牌与银牌）与参赛胸牌" data-en-alt="ASDAN medals (gold and silver) with the participant badge" width="900" height="1125" loading="lazy"></span></span>
-            </button>
-            <figcaption>
-              <span class="fig-no is-seal" data-en="Fig. 12">图 12</span>
-              <span data-en="ASDAN medals and badge<span class=&quot;cap-meta&quot;>2024–25 · Company 11 · Asia round</span>">ASDAN 奖牌与胸牌<span class="cap-meta">2024–25 · Company 11 · 亚洲赛</span></span>
-            </figcaption>
-          </figure>
+          <div class="records">
+            <article class="record">
+              <div>
+                <h3 class="record-title">Certificate of Excellence</h3>
+                <p class="record-sub" data-en="Qualified to compete in the 2027 American Invitational Mathematics Examination (AIME) on the strength of AMC 12, 2026.">凭 2026 年 AMC 12 成绩，取得参加 2027 年美国数学邀请赛（AIME）的资格。</p>
+              </div>
+              <div class="record-facts">
+                <span class="mono">Certificate ID 069307269230198</span><br>
+                <span class="mono">AIME 2027</span>
+              </div>
+              <div class="record-right"><span class="record-date">2026</span></div>
+            </article>
+
+            <article class="record">
+              <div>
+                <h3 class="record-title">Third Place</h3>
+                <p class="record-sub" data-en="Awarded Third Place for outstanding achievement on the American Mathematics Competition 12, 2026.">AMC 12（2026）杰出成绩，获颁 Third Place。</p>
+              </div>
+              <div class="record-facts">
+                <span class="mono">Certificate ID 069307264830655</span><br>
+                <span class="mono">AMC 12 · 2026</span>
+              </div>
+              <div class="record-right"><span class="record-date">2026</span></div>
+            </article>
+
+            <article class="record">
+              <div>
+                <h3 class="record-title">Top 10%</h3>
+                <p class="record-sub" data-en="Scored in the top 10% on the American Mathematics Competition 12, 2026.">AMC 12（2026）成绩进入前 10%（top 10%）。</p>
+              </div>
+              <div class="record-facts">
+                <span class="mono">Certificate ID 069307263969293</span><br>
+                <span class="mono">AMC 12 · 2026</span>
+              </div>
+              <div class="record-right"><span class="record-date">2026</span></div>
+            </article>
+          </div>
+
+          <div class="amc-plates">
+            <figure class="plate is-lead js-exhibit" data-exhibit="amc-aime" data-reveal
+                    data-full="assets/full/amc-aime.jpg"
+                    data-caption="MAA Certificate of Excellence：2026 年美国数学竞赛（AMC 12）成绩优异，取得参加 2027 年美国数学邀请赛（AIME）的资格。证书编号 069307269230198，抬头 SHANGCHAN LI / Maple Leaf International School-Chongqing。"
+                    data-en-caption="MAA Certificate of Excellence: qualifying to compete in the 2027 American Invitational Mathematics Examination on the strength of the American Mathematics Competition 12, 2026. Certificate ID 069307269230198; awarded to SHANGCHAN LI, Maple Leaf International School-Chongqing."
+                    data-meta="图 13 · MAA 证书原件 · Certificate ID 069307269230198"
+                    data-en-meta="Fig. 13 · MAA certificate · Certificate ID 069307269230198"
+                  data-sha256="3ddbe72482e4c5c57f22bf41f3963a981ee98016d37b22c7f471a9ac07060e63">
+              <button class="plate-btn" type="button">
+                <span class="mat"><span class="media"><img src="assets/plate/amc-aime.jpg" alt="MAA Certificate of Excellence 证书：授予 SHANGCHAN LI，晋级 2027 AIME" data-en-alt="MAA Certificate of Excellence awarded to SHANGCHAN LI, qualifying for the 2027 AIME" width="1280" height="882" loading="lazy"></span></span>
+              </button>
+              <figcaption>
+                <span class="fig-no is-seal" data-en="Fig. 13">图 13</span>
+                <span data-en="Certificate of Excellence · AIME qualifier<span class=&quot;cap-meta&quot;>MAA · 2026 AMC 12</span>">Certificate of Excellence · AIME 晋级<span class="cap-meta">MAA · 2026 AMC 12</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="plate js-exhibit" data-exhibit="amc-third" data-reveal
+                    data-full="assets/full/amc-third.jpg"
+                    data-caption="MAA Third Place：2026 年美国数学竞赛（AMC 12）杰出成绩，获颁 Third Place。证书编号 069307264830655，抬头 SHANGCHAN LI / Maple Leaf International School-Chongqing。"
+                    data-en-caption="MAA Third Place: for outstanding achievement on the American Mathematics Competition 12, 2026. Certificate ID 069307264830655; awarded to SHANGCHAN LI, Maple Leaf International School-Chongqing."
+                    data-meta="图 14 · MAA 证书原件 · Certificate ID 069307264830655"
+                    data-en-meta="Fig. 14 · MAA certificate · Certificate ID 069307264830655"
+                  data-sha256="3b8e38d071549c716fd4e11801dae4179dab142997910eb188c1f16362c8d23b">
+              <button class="plate-btn" type="button">
+                <span class="mat"><span class="media"><img src="assets/plate/amc-third.jpg" alt="MAA Third Place 证书：授予 SHANGCHAN LI，2026 AMC 12 杰出成绩" data-en-alt="MAA Third Place certificate awarded to SHANGCHAN LI for outstanding achievement on AMC 12, 2026" width="1280" height="882" loading="lazy"></span></span>
+              </button>
+              <figcaption>
+                <span class="fig-no is-seal" data-en="Fig. 14">图 14</span>
+                <span data-en="AMC 12 · Third Place<span class=&quot;cap-meta&quot;>MAA · 2026 AMC 12</span>">AMC 12 · Third Place<span class="cap-meta">MAA · 2026 AMC 12</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="plate js-exhibit" data-exhibit="amc-top10" data-reveal
+                    data-full="assets/full/amc-top10.jpg"
+                    data-caption="MAA Certificate：2026 年美国数学竞赛（AMC 12）成绩进入前 10%（top 10%）。证书编号 069307263969293，抬头 SHANGCHAN LI / Maple Leaf International School-Chongqing。"
+                    data-en-caption="MAA Certificate: for scoring in the top 10% on the American Mathematics Competition 12, 2026. Certificate ID 069307263969293; awarded to SHANGCHAN LI, Maple Leaf International School-Chongqing."
+                    data-meta="图 15 · MAA 证书原件 · Certificate ID 069307263969293"
+                    data-en-meta="Fig. 15 · MAA certificate · Certificate ID 069307263969293"
+                  data-sha256="a5fc626c05be49854669255b800c05053542fd6ff79bbe10ecbb0f15d259034f">
+              <button class="plate-btn" type="button">
+                <span class="mat"><span class="media"><img src="assets/plate/amc-top10.jpg" alt="MAA Certificate 证书：授予 SHANGCHAN LI，2026 AMC 12 前 10%" data-en-alt="MAA Certificate awarded to SHANGCHAN LI for scoring in the top 10% on AMC 12, 2026" width="1280" height="882" loading="lazy"></span></span>
+              </button>
+              <figcaption>
+                <span class="fig-no is-seal" data-en="Fig. 15">图 15</span>
+                <span data-en="AMC 12 · Top 10%<span class=&quot;cap-meta&quot;>MAA · 2026 AMC 12</span>">AMC 12 · Top 10%<span class="cap-meta">MAA · 2026 AMC 12</span></span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
@@ -633,13 +833,14 @@ document.documentElement.classList.add('js');
                   data-full="assets/full/firstaid.jpg"
                   data-caption="现场急救课程培训证书：心肺复苏及自动体外除颤仪（AED）使用、创伤救护；无锡市急救协会（优恩分中心）颁发，盖协会公章。证书原件标注有效期至 2025-04-05。"
                   data-en-caption="On-site First Aid Curriculum Training Certificate: CPR and AED use, and trauma first aid; issued by the Wuxi First Aid Association (You'en Sub-centre) with the association's seal. The original states validity until 2025-04-05."
-                  data-meta="图 13 · 证书原件 · 2024-08-14 · 无锡市急救协会"
-                  data-en-meta="Fig. 13 · Certificate · 2024-08-14 · Wuxi First Aid Association">
+                  data-meta="图 16 · 证书原件 · 2024-08-14 · 无锡市急救协会"
+                  data-en-meta="Fig. 16 · Certificate · 2024-08-14 · Wuxi First Aid Association"
+                  data-sha256="e902d3ead715a22476db82b84f4c20300b96c0dc3fbd3582fcaed3b0cf019d08">
             <button class="plate-btn" type="button">
               <span class="mat"><span class="media"><img src="assets/plate/firstaid.jpg" alt="现场急救课程培训证书原件，带协会公章" data-en-alt="On-site first aid training certificate with the association's seal" width="1000" height="667" loading="lazy"></span></span>
             </button>
             <figcaption>
-              <span class="fig-no is-seal" data-en="Fig. 13">图 13</span>
+                <span class="fig-no is-seal" data-en="Fig. 16">图 16</span>
               <span data-en="First aid training certificate<span class=&quot;cap-meta&quot;>Wuxi First Aid Association · issued 2024-08-14</span>">急救课程培训证书<span class="cap-meta">无锡市急救协会 · 2024-08-14 发证</span></span>
             </figcaption>
           </figure>
@@ -684,8 +885,8 @@ document.documentElement.classList.add('js');
   <div class="wrap footer-grid">
     <div>
       <h3 data-en="About this site">关于本站</h3>
-      <p data-en="The laboratory record sheets, recommendation letter, certificates, medals and on-site photographs all come from the site owner and are unretouched; the GitHub data was fetched on 2026-10-10; the information about the laboratory comes from its official website.">站上的实验记录表、推荐信、证书、奖牌与现场照片都由本人提供，未做修图；GitHub 数据抓取于 2026-10-10；观合医药的机构信息来自其官网。</p>
-      <p data-en="All 13 originals open full-size. Use <span class=&quot;mono&quot;>← →</span> to page through and <span class=&quot;mono&quot;>Esc</span> to close.">页面里 13 张原件都能点开放大读细节，键盘 <span class="mono">← →</span> 翻页、<span class="mono">Esc</span> 关闭。</p>
+      <p data-en="The laboratory record sheets, recommendation letter, certificates, medals, on-site photographs and the three AMC certificates all come from the site owner and are unretouched; each original's SHA-256 fingerprint is embedded in the page and can be recomputed in the viewer. The GitHub data was fetched on 2026-10-10; the information about the laboratory comes from its official website.">站上的实验记录表、推荐信、证书、奖牌、现场照片与三份 AMC 证书都由本人提供，未做修图；每份原件的 SHA-256 指纹写在页面里，可在查看器中重算校验。GitHub 数据抓取于 2026-10-10；观合医药的机构信息来自其官网。</p>
+      <p data-en="All 16 originals open full-size. Use <span class=&quot;mono&quot;>← →</span> to page through, <span class=&quot;mono&quot;>Esc</span> to close, and <span class=&quot;mono&quot;>Ctrl/⌘ K</span> to search every original and section.">页面里 16 张原件都能点开放大读细节，键盘 <span class="mono">← →</span> 翻页、<span class="mono">Esc</span> 关闭；按 Ctrl/⌘ K 可以检索全部原件与板块。</p>
     </div>
     <div>
       <h3 data-en="Typefaces">字体</h3>
@@ -693,7 +894,7 @@ document.documentElement.classList.add('js');
     </div>
     <div>
       <h3 data-en="Updated">更新</h3>
-      <p class="mono">2026-10-12</p>
+      <p class="mono">2026-12-19</p>
       <p><a class="link" href="#top" data-en="Back to top">回到顶部</a></p>
     </div>
   </div>
@@ -709,10 +910,33 @@ document.documentElement.classList.add('js');
   <p class="music-now" id="music-now" hidden></p>
 </div>
 
+<!-- ==================== 档案检索（Ctrl/⌘ K 或 /） ==================== -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-labelledby="palette-title" data-open="false" hidden>
+  <div class="palette-backdrop" data-palette-close></div>
+  <div class="palette-panel">
+    <h2 class="visually-hidden" id="palette-title" data-en="Archive search">档案检索</h2>
+    <div class="palette-head">
+      <svg class="icon palette-glass" aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="palette-input" id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="检索 16 张原件、板块或操作…" data-en-placeholder="Search 16 originals, sections and actions…">
+      <button class="palette-esc" type="button" id="palette-close" aria-label="关闭检索" data-en-aria="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="检索结果" data-en-aria="Search results"></ul>
+    <div class="palette-foot">
+      <span class="palette-status" id="palette-status" aria-live="polite"></span>
+      <span class="palette-keys"><kbd>↑</kbd><kbd>↓</kbd> <span data-en="select">选择</span> <kbd>Enter</kbd> <span data-en="open">打开</span></span>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== 原件查看器 ==================== -->
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="原件查看器" data-en-aria="Original document viewer" data-open="false" hidden>
   <div class="viewer-bar">
-    <span class="viewer-count" id="viewer-count">1 / 13</span>
+    <div class="viewer-info">
+      <span class="viewer-count" id="viewer-count">1 / 16</span>
+      <span class="viewer-digest" id="viewer-digest"></span>
+      <button class="viewer-verify" type="button" id="viewer-verify"><span id="viewer-verify-label">校验原件</span></button>
+      <span class="visually-hidden" id="viewer-verify-status" role="status" aria-live="polite"></span>
+    </div>
     <button class="viewer-close" type="button" id="viewer-close">
       <span data-en="Close">关闭</span><svg class="icon"><use href="#i-close"/></svg>
     </button>
@@ -731,6 +955,7 @@ document.documentElement.classList.add('js');
 <!-- 画面里不出现配文；图注与来源只读给屏幕阅读器 -->
 <p class="visually-hidden" id="viewer-sr" aria-live="polite"></p>
 
+<script src="type-engine.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
